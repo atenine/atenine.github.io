@@ -9,6 +9,14 @@
         --bar-hover-color: #afafaf;
         --accent-color: #a361b9;
     }
+
+    .theme-light-selector {
+        display: none;
+    }
+
+    .theme-dark-selector {
+        display: unset;
+    }
 }
 
 @media (prefers-color-scheme: dark) {
@@ -19,6 +27,52 @@
         --bar-color: #3f3f3f;
         --bar-hover-color: #696969;
         --accent-color: #44284d;
+    }
+
+    .theme-dark-selector {
+        display: none;
+    }
+
+    .theme-light-selector {
+        display: unset;
+    }
+}
+
+/* color scheme switcher */
+:root {
+    /* color-scheme: light dark; */
+    & :has(#theme-light:checked){
+        --primary-bg-color: #fffaf2;
+        --primary-color: black;
+
+        --bar-color: #c5c5c5;
+        --bar-hover-color: #8f8f8f;
+        --accent-color: #c388d6;
+        
+        .theme-light-selector {
+            display: none;
+        }
+
+        .theme-dark-selector {
+            display: unset;
+        }
+    }
+
+    & :has(#theme-dark:checked){
+        --primary-bg-color: #22201d;
+        --primary-color: white;
+
+        --bar-color: #3f3f3f;
+        --bar-hover-color: #696969;
+        --accent-color: #4e2a5a;
+
+        .theme-dark-selector {
+            display: none;
+        }
+
+        .theme-light-selector {
+            display: unset;
+        }
     }
 }
 
@@ -109,19 +163,21 @@ ul.navbar {
     justify-content: center;
     align-items: center;
     background-color: var(--bar-color);
-}
+    & li {
+        display: block;
+        color: var(--primary-color);
+        padding: 14px 16px;
+        text-decoration: none;
+    } & :hover{
+        background-color: var(--bar-hover-color);
+        /* color: var(--primary-color); */
+    }
 
-ul.navbar li {
-    display: block;
-    color: var(--primary-color);
-    padding: 14px 16px;
-    text-decoration: none;
+    /* hide radiobuttons for theme selection so we can just have clickable labels */
+    input[type="radio"] {
+        display: none;
+    }
 }
-
-ul.navbar li:hover {
-    background-color: var(--bar-hover-color);
-    /* color: var(--primary-color); */
-} 
 
 .current {
     background-color: var(--accent-color);
@@ -184,41 +240,37 @@ ul.navbar li:hover {
     }
 }
 
-.project h3 {
-    color: var(--primary-color);
-    margin-bottom: 0;
-    animation: 500ms 300ms both ease sweepRight;
-    overflow: hidden;
-}
+.project {
+    h3 {
+        color: var(--primary-color);
+        margin-bottom: 0;
+        animation: 500ms 300ms both ease sweepRight;
+        overflow: hidden;
+    } & span {
+        animation: 500ms 300ms both ease sweepLeft;
+        display: block;
+    }
 
-.project h3 span {
-    animation: 500ms 300ms both ease sweepLeft;
-    display: block;
-}
+    a {
+        color: var(--bar-hover-color);
+        animation: 200ms 450ms both ease-in fadeIn;
+    } & :visited {
+        color: var(--primary-color);
+        animation: 200ms 450ms both ease-in fadeIn;
+    } & :active{
+        color: var(--accent-color);
+    }
 
-.project a{
-    color: var(--bar-hover-color);
-    animation: 200ms 450ms both ease-in fadeIn;
-}
+    p {
+        color: var(--primary-color);
+        animation: 200ms 500ms both ease-in fadeIn;
+    }
 
-.project a:visited{
-    color: var(--primary-color);
-    animation: 200ms 450ms both ease-in fadeIn;
-}
-
-.project a:active{
-    color: var(--accent-color);
-}
-
-.project p {
-    color: var(--primary-color);
-    animation: 200ms 500ms both ease-in fadeIn;
-}
-
-.project > img {
-    width: 12em;
-    height: auto;
-    animation: 200ms 500ms both ease-in rotateIn;
+    > img {
+        width: 12em;
+        height: auto;
+        animation: 200ms 500ms both ease-in rotateIn;
+    }
 }
 
 /* -------- footer -------- */
@@ -230,17 +282,15 @@ footer {
     flex-direction: row;
     justify-content: space-evenly;
     align-items: center;
-}
 
-footer a {
-    display: block;
-    color: var(--primary-color);
-    padding: 14px 16px;
-    text-decoration: none;
-}
-
-footer a:hover {
-    background-color: var(--bar-hover-color);
+    & a {
+        display: block;
+        color: var(--primary-color);
+        padding: 14px 16px;
+        text-decoration: none;
+    } & :hover {
+        background-color: var(--bar-hover-color);
+    }
 }
 
 /* -------- ANIMATIONS --------- */
