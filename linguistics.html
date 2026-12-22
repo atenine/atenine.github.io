@@ -8,9 +8,9 @@
 <body>
     <ul class="navbar">
         <input type="radio" id="theme-light" name="theme-picker" value=False>
-        <label class="theme-light-selector" for="theme-light"><li>switch to light mode ☀️ </li></label>
+        <label class="theme-light-selector" for="theme-light"><li>light mode ☀️ </li></label>
         <input type="radio" id="theme-dark" name="theme-picker" value=False>
-        <label class="theme-dark-selector" for="theme-dark"><li>switch to dark mode 🌙 </li></label>
+        <label class="theme-dark-selector" for="theme-dark"><li>dark mode 🌙 </li></label>
         
         <a href="index.html"><li>home</li></a>
         <a href="" class="current"><li>linguistics</li></a>
@@ -22,7 +22,7 @@
 
         <h1><span>linguistics</span></h1>
         <p>
-            My main linguistic interests are scattered wherever I can find relations to speech. I am especially interested in:
+            My main linguistic interests are scattered wherever I can find relations to speech, formal languages, and learnability. I am especially interested in:
             <ul>
                 <li>why computer representations of natural language data are structured the way they are,</li>
                 <li>how mathematical representations of language can help us understand language better, and </li>
@@ -35,27 +35,36 @@
         <div class="bar"><span><hr></span></div>
         <div class="projectBox">
             <div class="project">
-                <h3><span>Probing Acoustic Information Through Transformer-based Speech Encoders</span></h3>
-                <a href="https://github.com/atenine/spatula" target="_blank">see on GitHub</a>
-                <p>
-                    Uses torch to probe transformer-based audio encoder embeddings, over the TIMIT dataset. The hope is to develop our human
-                    intuition for how audio encoder models represent human understanding of acoustic features in speech data.
-                </p>
+                <div>
+                    <h3><span>Probing Acoustic Information Through Transformer-based Speech Encoders</span></h3>
+                    <a href="https://github.com/atenine/spatula" target="_blank">see on GitHub</a>
+                    <p>
+                        Uses PyTorch to probe the salience of acoustic information through the internal layers of transformer-based audio encoder embeddings.
+                        The hope is to develop a better understanding for how (and whether!) audio encoder models 
+                        represent human understanding of acoustic features in speech data.</br></br>
+                        Presented at <a href="https://sjsubayphon.github.io/program/" target="_blank">BayPhon 2026</a>
+                    </p>
+                </div>
+                <img src="assets/layerwiseMoaAccuracy.jpg" alt="a chart showing probe performance through the whisper-large, whisper-small, voxtral, and wav2vec encoders.">
             </div>
             <div class="project">
-                <h3><span>Disfluency Detection using Deep Learning</span></h3>
-                <a href="https://github.com/atenine/multi-encoder-disfluency-detection" target="_blank">see on GitHub</a>
-                <p>
-                    A deep learning-based disfluency detector for a seminar at SJSU. We extend work by Liu et al.(2023)
-                    and Mohapatra et al.(2022) for experimenting with multi-encoder disfluency detection using wav2vec, voc2vec, and Whisper. Trained on SEP-28k.
-                </p>
+                <div>
+                    <h3><span>Disfluency Detection using Deep Learning</span></h3>
+                    <a href="https://github.com/atenine/multi-encoder-disfluency-detection" target="_blank">see on GitHub</a>
+                    <p>
+                        A deep learning-based disfluency detector for a seminar at SJSU. We extend other disfluency identification work to benchmark disfluency detection using multiple encoders. Trained on SEP-28k.
+                    </p>
+                </div>
             </div>
             <div class="project">
-                <h3><span>Silbo Gomero Spectrogrammetry</span></h3>
-                <a href="https://github.com/atenine/python-audio-vis" target="_blank">see on GitHub</a>
-                <p>
-                    A tool using Python and librosa to generate spectrograms for recordings of Silbo Gomero, a whistled language from the island of La Gomera.
-                </p>
+                <div>
+                    <h3><span>Silbo Gomero Spectrogrammetry</span></h3>
+                    <a href="https://github.com/atenine/python-audio-vis" target="_blank">see on GitHub</a>
+                    <p>
+                        A tool using Python and librosa to generate spectrograms for recordings of Silbo Gomero, a whistled language from the island of La Gomera.
+                    </p>
+                </div>
+                <img src="assets/silboSpec.jpg" alt="a spectrogram of the Silbo Gomero word 'archipiélago'.">
             </div>
         </div>
     </div>

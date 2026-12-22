@@ -8,6 +8,9 @@
         --bar-color: #c5c5c5;
         --bar-hover-color: #afafaf;
         --accent-color: #a361b9;
+        --link-fresh-color: #3d3d3d;
+        --link-visited-color: #44284d;
+        
     }
 
     .theme-light-selector {
@@ -27,6 +30,8 @@
         --bar-color: #3f3f3f;
         --bar-hover-color: #696969;
         --accent-color: #44284d;
+        --link-fresh-color: #AAAAAA;
+        --link-visited-color: #a361b9;
     }
 
     .theme-dark-selector {
@@ -194,6 +199,15 @@ ul.navbar {
         grid-template-columns: 100%; */
     }
 
+    .project {
+        flex-direction: column;
+    } & img {
+        width: auto;
+        height: auto;
+        animation: 200ms 500ms both ease-in fullfadeIn;
+        /* clip-path: ellipse(70% 70% at 10% 10%); */
+    }
+
     h1{
         font-size: 9vw;
     }
@@ -230,17 +244,28 @@ ul.navbar {
 
     .projectBox {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         flex-wrap: wrap;
     }
 
     .project {
         flex: 1 0 34%;
         padding: 0 3% 0 0;
+    } & img {
+        width: 20em;
+        height: auto;
+        animation: 200ms 500ms both ease-in fullfadeIn;
+        /* clip-path: ellipse(70% 70% at 10% 10%); */
     }
 }
 
 .project {
+    display: flex; 
+    width: 90%;
+    min-height: 5em;
+    align-self: center;
+    padding-bottom: 1em;
+
     h3 {
         color: var(--primary-color);
         margin-bottom: 0;
@@ -252,12 +277,11 @@ ul.navbar {
     }
 
     a {
-        color: var(--bar-hover-color);
-        animation: 200ms 450ms both ease-in fadeIn;
-    } & :visited {
-        color: var(--primary-color);
-        animation: 200ms 450ms both ease-in fadeIn;
-    } & :active{
+        color: var(--link-fresh-color);
+        animation: 200ms 450ms both ease-in fullfadeIn;
+    } & a:visited {
+        color: var(--link-visited-color);
+    } & a:active{
         color: var(--accent-color);
     }
 
@@ -266,11 +290,6 @@ ul.navbar {
         animation: 200ms 500ms both ease-in fadeIn;
     }
 
-    > img {
-        width: 12em;
-        height: auto;
-        animation: 200ms 500ms both ease-in rotateIn;
-    }
 }
 
 /* -------- footer -------- */
@@ -309,14 +328,19 @@ footer {
     }
 }
 
-/* @keyframes rotateIn {
+@keyframes fullfadeIn {
     from {
-        rotate: 0 5 0 90deg;
+        /* background-color: var(--primary-bg-color); */
+        opacity: 0.0;
+        /* color: var(--primary-bg-color); */
     }
 
-    to{
+    to {
+        /* background-color: var(--bar-color); */
+        opacity: 1;
+        /* color: var(--primary-color); */
     }
-} */
+}
 
 @keyframes sweepLeft {
     from {
