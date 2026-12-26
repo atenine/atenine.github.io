@@ -251,9 +251,13 @@ ul.navbar {
     .project {
         flex: 1 0 34%;
         padding: 0 3% 0 0;
+    } & .details {
+        flex-grow: 2;
     } & img {
-        width: 20em;
-        height: auto;
+        /* width: 150%; */
+        flex-grow: 1;
+        height: 15em;
+        aspect-ratio: initial;
         animation: 200ms 500ms both ease-in fullfadeIn;
         /* clip-path: ellipse(70% 70% at 10% 10%); */
     }
